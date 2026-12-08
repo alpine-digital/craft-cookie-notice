@@ -1,5 +1,10 @@
 # Release Notes for Cookie Notice
 
+## 5.0.2 - 2026-12-08
+
+### Fixed
+- Plugin styling (`style: true`): the buttons get their own top margin (`.cookienotice-actions`, 1rem, 1.5rem from 51.25em) and the settings options are spaced (`.cookienotice-option + .cookienotice-option`, 1rem), so the spacing no longer depends on the site's paragraph margins.
+
 ## 5.0.1 - 2026-12-08
 
 ### Changed
