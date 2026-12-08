@@ -16,37 +16,31 @@ use yii\web\View as ViewAlias;
 class CookieNoticeVariable
 {
     private array $banner = [
-        'template' => 'cookie-notice/_cookienotice-banner',
+        'template' => 'cookie-notice/_banner',
         'mode' => View::TEMPLATE_MODE_CP
     ];
-    private Entry $cookiePolicy;
+    private Entry|string|null $cookiePolicy = null;
     private array $modal = [
-        'template' => 'cookie-notice/_cookienotice-modal',
+        'template' => 'cookie-notice/_modal',
         'mode' => View::TEMPLATE_MODE_CP
     ];
-    private string $overlay = 'cookie-notice/_cookienotice-overlay';
+    private string $overlay = 'cookie-notice/_overlay';
     private string $assetBundle = CookieNoticeAsset::class;
     private string $assetBundleNoStyle = CookieNoticeNoStyleAsset::class;
-    private bool $personalization = false;
 
     public function render(array $settings = []): void
     {
         if ($this->isBot()) {
-            echo "";
+            return;
         }
         try {
             $this->setCookiePolicy($settings);
-
-            $this->setPersonalisation($settings);
 
             $this->setModal($settings);
 
             echo Craft::$app->getView()->renderTemplate(
                 $this->modal['template'],
-                [
-                    'cookiePolicy' => $this->cookiePolicy,
-                    'personalization' => $this->personalization
-                ],
+                ['cookiePolicy' => $this->cookiePolicy],
                 $this->modal['mode']
             );
 
@@ -100,7 +94,7 @@ class CookieNoticeVariable
             if (!empty($settings['banner'])) {
                 $this->banner = ['template' => $settings['banner'], 'mode' => View::TEMPLATE_MODE_SITE];
             }
-            echo \Craft::$app->getView()->renderTemplate($this->banner['template'], [], $this->banner['mode']);
+            echo \Craft::$app->getView()->renderTemplate($this->banner['template'], ['cookiePolicy' => $this->cookiePolicy], $this->banner['mode']);
         }
     }
 
@@ -126,16 +120,9 @@ class CookieNoticeVariable
     private function setOverlay($settings): void
     {
         if (!empty($settings['overlay'])) {
-            echo \Craft::$app->getView()->renderString($settings['overlay'], [], View::TEMPLATE_MODE_SITE);
+            echo \Craft::$app->getView()->renderString($settings['overlay'], ['cookiePolicy' => $this->cookiePolicy], View::TEMPLATE_MODE_SITE);
         } else {
-            echo \Craft::$app->getView()->renderTemplate($this->overlay, [], View::TEMPLATE_MODE_CP);
-        }
-    }
-
-    private function setPersonalisation($settings): void
-    {
-        if (!empty($settings["personalization"])) {
-            $this->personalization = $settings["personalization"];
+            echo \Craft::$app->getView()->renderTemplate($this->overlay, ['cookiePolicy' => $this->cookiePolicy], View::TEMPLATE_MODE_CP);
         }
     }
 }

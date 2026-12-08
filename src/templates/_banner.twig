@@ -1,0 +1,23 @@
+<section id="cookienotice-banner" class="hidden cookienotice cookienotice-banner" aria-labelledby="accept-cookienotice-banner" role="dialog" aria-modal="true" tabindex="-1">
+    <div class="cookienotice-content">
+        <div class="cookienotice-body">
+            <h1 id="accept-cookienotice-banner" class="cookienotice-headline">
+                {{ "Deze website gebruikt cookies"|t("cookie-notice") }}
+            </h1>
+            <p>
+                {{ 'Sommige cookies zijn nodig om de website goed te laten werken en kunnen niet worden geweigerd. Andere cookies gebruiken we om het gebruik van de website te meten en relevante inhoud en advertenties te tonen. Door op "Alle cookies aanvaarden" te klikken ga je akkoord met het opslaan van <a href="{cookieLink}" target="_blank">onze cookies</a> op je toestel. Met "Enkel minimale cookies aanvaarden" weiger je alle cookies behalve de noodzakelijke. Door op "Cookies instellen" te klikken kan je kiezen welke cookies je wilt toestaan. Je keuze kan je altijd aanpassen via de cookie-instellingen.'|t('cookie-notice', {cookieLink: cookiePolicy.getUrl() ?? cookiePolicy ?? craft.entries.section('cookiePolicy').one().getUrl() ?? ''})|raw }}
+            </p>
+        </div>
+        <div class="cookienotice-actions">
+            <button type="button" class="cookienotice-accept button button--primary notranslate" data-cookie-accept>
+                {{ "Alle cookies aanvaarden"|t("cookie-notice") }}
+            </button>
+            <button type="button" class="cookienotice-essentials button button--primary notranslate" data-cookie-essentials>
+                {{ "Enkel minimale cookies aanvaarden"|t("cookie-notice") }}
+            </button>
+            <button type="button" class="cookienotice-settings button button--outline-primary notranslate" data-cookie-settings>
+                {{ "Cookies instellen"|t("cookie-notice") }}
+            </button>
+        </div>
+    </div>
+</section>

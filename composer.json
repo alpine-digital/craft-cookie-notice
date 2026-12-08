@@ -2,7 +2,7 @@
   "name": "alpinedigital/craft-cookie-notice",
   "description": "A Craft CMS plugin that gives you the cookie notice functionality",
   "type": "craft-plugin",
-  "version": "4.0.1",
+  "version": "5.0.0",
   "keywords": ["craft", "cms", "craftcms", "craft-plugin", "cookies", "notice"],
   "support": {
     "email": "info@alpinedigital.be",
@@ -14,19 +14,19 @@
   "authors": [
     {
       "name": "Alpine Digital",
-      "homepage": "https://www.alpinedigtal.be"
+      "homepage": "https://www.alpinedigital.be"
     },
     {
       "name": "Robin Braibant",
-      "homepage": "https://www.alpinedigtal.be"
+      "homepage": "https://www.alpinedigital.be"
     },
     {
       "name": "Tristan Voorjans",
-      "homepage": "https://www.alpinedigtal.be"
+      "homepage": "https://www.alpinedigital.be"
     }
   ],
   "require": {
-    "craftcms/cms": ">=4.0.0"
+    "craftcms/cms": "^5.0"
   },
   "require-dev": {
     "craftcms/phpstan": "dev-main"

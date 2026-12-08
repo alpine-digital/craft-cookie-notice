@@ -1,0 +1,61 @@
+<section id="cookienotice-modal" class="hidden cookienotice cookienotice-modal" aria-labelledby="accept-cookienotice-modal" role="dialog" aria-modal="true" tabindex="-1">
+    <div class="cookienotice-content">
+        <button type="button" class="cookienotice-dismiss hidden" data-cookienotice-dismiss disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            <span class="sr-only">{{ "Venster sluiten"|t("cookie-notice") }}</span>
+        </button>
+        <div class="cookienotice-body">
+            <h1 class="cookienotice-headline" id="accept-cookienotice-modal">
+                {{ "Cookies instellen"|t("cookie-notice") }}
+            </h1>
+            <p>
+                {{ 'Onze website bewaart drie soorten cookies. Je kan zelf op elk moment kiezen welke je aanvaardt en welke niet. Meer informatie over wat cookies zijn en welke types cookies we verzamelen kan je lezen in ons <a href="{cookieLink}" target="_blank">cookiebeleid</a>.'|t('cookie-notice',{cookieLink: cookiePolicy.getUrl() ?? cookiePolicy ?? craft.entries.section('cookiePolicy').one().getUrl() ?? ''})|raw }}
+            </p>
+            <form class="cookienotice-form">
+                <div class="cookienotice-options">
+                    <div class="cookienotice-option">
+                        <label class="checkbox">
+                            <input id="essential" data-cookie-essential type="checkbox" name="essential" checked disabled aria-describedby="essential-description">
+                            <span class="checkbox-indicator"></span>
+                            <span class="checkbox-label">{{ "Noodzakelijke cookies"|t("cookie-notice") }}</span>
+                        </label>
+                        <p id="essential-description" class="cookienotice-description">
+                            {{ "zijn om technische redenen noodzakelijk voor de goede werking. Zonder deze cookies zou het kunnen dat de website niet naar behoren functioneert."|t("cookie-notice") }}
+                        </p>
+                    </div>
+                    <div class="cookienotice-option">
+                        <label class="checkbox">
+                            <input id="performance" data-cookie-performance type="checkbox" name="cookie-performance" aria-describedby="performance-description">
+                            <span class="checkbox-indicator"></span>
+                            <span class="checkbox-label">{{ "Analytische cookies"|t("cookie-notice") }}</span>
+                        </label>
+                        <p id="performance-description" class="cookienotice-description">
+                            {{ "laten ons toe om het gebruik van de website te meten en te analyseren, zodat we de website kunnen verbeteren."|t("cookie-notice") }}
+                        </p>
+                    </div>
+                    <div class="cookienotice-option">
+                        <label class="checkbox">
+                            <input id="marketing" data-cookie-marketing type="checkbox" name="cookie-marketing" aria-describedby="marketing-description">
+                            <span class="checkbox-indicator"></span>
+                            <span class="checkbox-label">{{ "Marketingcookies"|t("cookie-notice") }}</span>
+                        </label>
+                        <p id="marketing-description" class="cookienotice-description">
+                            {{ "hebben als doel het personaliseren van de gebruikservaring en het tonen van relevante inhoud en aanbiedingen op deze en andere websites."|t("cookie-notice") }}
+                        </p>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="cookienotice-actions">
+            <button type="button" class="cookienotice-close button button--primary notranslate" data-cookienotice-close>
+                {{ "Mijn keuze bewaren"|t("cookie-notice") }}
+            </button>
+            <button type="button" class="cookienotice-essentials button button--primary notranslate" data-cookie-essentials>
+                {{ "Enkel minimale cookies aanvaarden"|t("cookie-notice") }}
+            </button>
+            <button type="button" class="cookienotice-accept button button--primary notranslate" data-cookie-accept>
+                {{ "Alle cookies aanvaarden"|t("cookie-notice") }}
+            </button>
+        </div>
+    </div>
+</section>
