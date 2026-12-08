@@ -1,5 +1,10 @@
 # Release Notes for Cookie Notice
 
+## 5.0.1 - 2026-12-08
+
+### Changed
+- The banner's "Cookies instellen" button uses `button--outline-primary` instead of `button--primary`, so accepting and refusing stay the two equal main choices. A site that styles the notice itself needs a `.button--outline-primary` style.
+
 ## 5.0.0 - 2026-12-08
 
 > **Check Google Consent Mode first:** the plugin no longer calls `gtag('consent', 'default' | 'update', …)`. It writes `__cookie_consent`, pushes `cookie_refresh` to the dataLayer and reloads; the site must set the consent default on every page from `__cookie_consent`: a GTM tag on the Consent Initialization trigger, or the SEOmatic gtag/GTM script template (see the README). The removed calls never gave a working signal: the default came after SEOmatic's `gtag('config')` and only on a visitor's first pageview, and every later pageview got no signal at all.
@@ -13,7 +18,6 @@
 - Each settings checkbox is a `<label class="checkbox">` around the input, a `.checkbox-indicator` and a `<span class="checkbox-label">`, and is described by its explanation (`aria-describedby` on `.cookienotice-description`).
 - The banner text now also says what the optional cookies are for, how to refuse them ("Enkel minimale cookies aanvaarden") and that the choice can be changed later via the cookie settings (Belgian GBA requirements for the first layer). It no longer suggests that all cookies are needed for a working website. New translation key: a site that overrides the banner text must update its key.
 - The analytics explanation no longer says the website is analysed "anoniem" (anonymously): analytics tools like GA4 and Clarity use pseudonymous IDs. New text: "laten ons toe om het gebruik van de website te meten en te analyseren, zodat we de website kunnen verbeteren." New translation key: a site that overrides it in its own `translations/*/cookie-notice.php` must update the key.
-- The banner's "Cookies instellen" button uses `button--outline-primary` instead of `button--primary`, so accepting and refusing stay the two equal main choices. A site that styles the notice itself needs a `.button--outline-primary` style.
 - The banner and settings titles are `<h1>` instead of `<h2>`, like the other dialogs (styling uses `.cookienotice-headline`, not the element).
 - The consent cookie (`__cookie_consent`) and `__cookie_blocked` now last 182 days (6 months) instead of 365, the period the Belgian GBA considers reasonable before asking for consent again. Existing cookies keep their old expiry date; visitors with a choice from before see the banner again when that runs out.
 - The plugin's own templates are renamed from `_cookienotice-banner.twig`, `_cookienotice-modal.twig` and `_cookienotice-overlay.twig` to `_banner.twig`, `_modal.twig` and `_overlay.twig`. Sites that pass their own templates (`render({ banner: …, modal: … })`) are not affected.
